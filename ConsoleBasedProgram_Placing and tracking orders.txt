@@ -1,0 +1,77 @@
+# Online Food Order Tracking System (Console-Based)
+orders = {}  # Dictionary to store orders
+order_id_counter = 1  # Unique order IDs
+
+def place_order():
+    global order_id_counter
+    name = input("Enter your name: ")
+    food_item = input("Enter food item: ")
+    quantity = input("Enter quantity: ")
+
+    order_id = f"O{order_id_counter:03}"
+    orders[order_id] = {
+        "name": name,
+        "food_item": food_item,
+        "quantity": quantity,
+        "status": "Placed"
+    }
+    print(f"\nOrder placed! Your Order ID is {order_id}\n")
+    order_id_counter += 1
+
+def track_order():
+    order_id = input("Enter your Order ID: ")
+    if order_id in orders:
+        order = orders[order_id]
+        print(f"\nOrder Details for {order_id}:")
+        print(f"Customer: {order['name']}")
+        print(f"Food Item: {order['food_item']}")
+        print(f"Quantity: {order['quantity']}")
+        print(f"Status: {order['status']}\n")
+    else:
+        print("Order ID not found.\n")
+
+def update_order_status():
+    order_id = input("Enter Order ID to update status: ")
+    if order_id in orders:
+        new_status = input("Enter new status (e.g., Preparing, Delivered): ")
+        orders[order_id]['status'] = new_status
+        print(f"Order {order_id} status updated to {new_status}.\n")
+    else:
+        print("Order ID not found.\n")
+
+def show_all_orders():
+    if not orders:
+        print("No orders yet.\n")
+    else:
+        print("\nAll Orders:")
+        for oid, order in orders.items():
+            print(f"{oid}: {order['name']} - {order['food_item']} ({order['quantity']}) - Status: {order['status']}")
+        print()
+
+def main():
+    while True:
+        print("=== Online Food Delivery ===")
+        print("1. Place Order")
+        print("2. Track Order")
+        print("3. Update Order Status (Admin)")
+        print("4. Show All Orders")
+        print("5. Exit")
+        choice = input("Enter your choice: ")
+
+        if choice == '1':
+            place_order()
+        elif choice == '2':
+            track_order()
+        elif choice == '3':
+            update_order_status()
+        elif choice == '4':
+            show_all_orders()
+        elif choice == '5':
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Try again.\n")
+
+if __name__ == "__main__":
+    main()
+
